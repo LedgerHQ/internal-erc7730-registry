@@ -41,6 +41,7 @@ ercs/
 - All ERC-7730 compatible files are prefixed with either `calldata` for smart contracts or `eip712` for EIP-712 messages.
 - All ERC-7730 compatible files are correctly validated against the schema file located at `specs/erc7730-v2.schema.json`.
 - Do not use the `calldata` or `eip712` prefixes for common files which are included by the ERC-7730 files and placed at the top level of the entity folder.
+- Every parameter of a described function has a display field. A parameter that is safe to hide is declared with `"visible": "never"`, so that hiding it is an explicit choice. The pull request check fails on the `Missing display field` warnings of `erc7730 lint`.
 
 ## How to validate
 
