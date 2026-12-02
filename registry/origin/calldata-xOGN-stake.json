@@ -17,12 +17,6 @@
     },
     "constants": {
       "ognAddress": "0x8207c1FfC5B6804F6024322CcF34F29c3541Ae26"
-    },
-    "enums": {
-      "stakeRewards": {
-        "true": "Added to the stake",
-        "false": "Paid out"
-      }
     }
   },
   "display": {
@@ -62,12 +56,9 @@
             "visible": "always"
           },
           {
-            "label": "Pending rewards",
-            "format": "enum",
+            "label": "Add rewards to stake",
+            "format": "raw",
             "path": "stakeRewards",
-            "params": {
-              "$ref": "$.metadata.enums.stakeRewards"
-            },
             "visible": "always"
           },
           {

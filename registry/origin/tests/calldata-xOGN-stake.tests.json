@@ -8,7 +8,7 @@
         "Origin Protocol",
         "Stake",
         "100 OGN",
-        "Paid out"
+        "Add rewards to stake false"
       ]
     },
     {
@@ -18,7 +18,7 @@
         "Origin Protocol",
         "Stake",
         "100 OGN",
-        "Added to the stake"
+        "Add rewards to stake true"
       ]
     }
   ]
