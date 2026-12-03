@@ -247,10 +247,8 @@ if [[ -n $agora_issue ]]; then
 fi
 
 cat <<EOF
-Agora commands. The binary does not read agora.env, so each subshell loads it:
-  (set -a && . $env_file && agora request --field note="test" --field digest=0x\$(openssl rand -hex 32))
-  (set -a && . $env_file && agora get --id <REQUEST_ID>)
-Then approve the request in the web UI as device 10, then as device 11. Vault signs after both.
+Attest a descriptor, then approve its request in the web UI as device 10 and as device 11:
+  node tools/auditor-signing/attest.mjs --env $env_file registry/<project>/<descriptor>.json
 
 Salt, key, manifest, Agora configuration and bake log: $state
 EOF

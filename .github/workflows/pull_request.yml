@@ -13,6 +13,52 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check_attestations:
+    name: 🔏 check auditor attestations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        timeout-minutes: 10
+        uses: actions/checkout@v6.0.2
+
+      - name: Get changed registry, auditor and tool files
+        timeout-minutes: 5
+        id: changed-files
+        uses: tj-actions/changed-files@v47.0.5
+        with:
+          files: |
+            registry/**
+            auditors/**
+            tools/auditor-signing/**
+            package.json
+            package-lock.json
+
+      - name: Setup node
+        timeout-minutes: 10
+        if: steps.changed-files.outputs.any_changed == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        timeout-minutes: 10
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: npm ci
+
+      - name: Test the attestation tools
+        timeout-minutes: 5
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: node --test tools/auditor-signing/test/
+
+      # Every attestation, not only the changed ones: a descriptor change leaves its attestation
+      # stale. A signer needs a profile in auditors/, so a minivault (test) attestation fails here.
+      - name: Check every attestation of the registry
+        timeout-minutes: 5
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: node tools/auditor-signing/check-sigs.mjs
+
   validate_descriptors:
     name: 🔎 validate descriptors
     runs-on: public-ledgerhq-shared-small
@@ -30,7 +76,9 @@ jobs:
           files: |
             registry/**/eip712-*.json
             registry/**/calldata-*.json
-          files_ignore: registry/**/tests/**
+          files_ignore: |
+            registry/**/tests/**
+            registry/**/sigs/**
 
       - name: Setup python
         timeout-minutes: 10
@@ -69,7 +117,9 @@ jobs:
           files: |
             registry/**/*.json
             ercs/**/*.json
-          files_ignore: registry/**/tests/**
+          files_ignore: |
+            registry/**/tests/**
+            registry/**/sigs/**
 
       - name: Setup python
         timeout-minutes: 10
