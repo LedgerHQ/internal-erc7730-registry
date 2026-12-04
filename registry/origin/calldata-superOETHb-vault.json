@@ -13,7 +13,8 @@
   },
   "metadata": {
     "constants": {
-      "underlyingToken": "0xdbfefd2e8460a6ee4955a68582f85708baea60a3"
+      "underlyingToken": "0xdbfefd2e8460a6ee4955a68582f85708baea60a3",
+      "assetToken": "0x4200000000000000000000000000000000000006"
     }
   }
 }
