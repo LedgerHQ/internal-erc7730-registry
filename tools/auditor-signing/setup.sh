@@ -14,7 +14,8 @@ root of the checkout. When this file does not exist, the script writes it with t
 
   <workspace>   Workspace to create, or to complete when it already exists.
                 Default: MINIVAULT_WORKSPACE from .minivault/.env.
-  --minivault   Name of the minivault, such as erc7730audit, or its base URL.
+  --minivault   Name of the minivault, such as erc7730audit, or its base URL. Create it from
+                https://remote.minivault.ledger-stg.com/ with the WebApp 2 preset.
                 Default: MINIVAULT_URL from .minivault/.env, else erc7730audit.
 
 Exits with 1 after the login links when Agora is not configured. Run it again once the problem is fixed.
