@@ -50,7 +50,7 @@ jobs:
       - name: Test the attestation tools
         timeout-minutes: 5
         if: steps.changed-files.outputs.any_changed == 'true'
-        run: node --test tools/auditor-signing/test/
+        run: node --test tools/auditor-signing/test/auditor-signing.test.mjs
 
       # Every attestation, not only the changed ones: a descriptor change leaves its attestation
       # stale. A signer needs a profile in auditors/, so a minivault (test) attestation fails here.

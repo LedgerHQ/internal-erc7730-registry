@@ -1,4 +1,4 @@
-// node --test tools/auditor-signing/test/
+// node --test tools/auditor-signing/test/auditor-signing.test.mjs
 // The fixtures are a descriptor of the EF registry and its attestation by Cyfrin.
 
 import assert from "node:assert/strict";

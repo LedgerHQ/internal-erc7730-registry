@@ -70,7 +70,7 @@ If the bake waits forever on "Waiting for inflight request to be processed", wit
 ## Tests
 
 ```bash
-node --test tools/auditor-signing/test/
+node --test tools/auditor-signing/test/auditor-signing.test.mjs
 ```
 
 They check the hash, the UID, the signer and the file format against an attestation by Cyfrin from the EF registry.
