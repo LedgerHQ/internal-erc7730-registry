@@ -2,6 +2,7 @@
 // It speaks the tRPC v11 wire format with the superjson transformer, which wraps plain values as
 // { json: ... }. Errors never include the credentials or the request body.
 
+import { createPrivateKey, sign } from "node:crypto";
 import { getAddress, recoverAddress } from "viem";
 
 export class VaultError extends Error {
@@ -74,12 +75,29 @@ export function makeVaultClient({ gateway, workspace, keyId, keySecret, fetchImp
         waitForChallenges: false,
       }),
     getRequest: (id) => call("query", "requests.findById", { id }),
+    /** The challenge that the API user signs to approve its step of a request. */
+    getChallenge: async (id) => (await call("query", "requests.getChallenge", { id })).challenge,
+    /** Approve a step of a request as the API user, with its signature of the challenge. */
+    approve: (id, signature) => call("mutation", "requests.approve", { id, data: { challengeType: "API", signature } }),
     /** The latest signed messages of an account. */
     listSignedMessages: async (accountId) => {
       const page = await call("query", "signedMessages.list", { accountId, pageSize: PAGE_SIZE });
       return Array.isArray(page) ? page : page.results;
     },
   };
+}
+
+/**
+ * The signature of an API challenge, as Agora makes it: a compact ES256 JWS of the decoded
+ * `payload.approve` bytes, with the P-256 key of the API user (PEM).
+ */
+export function signApiChallenge(privateKeyPem, approvePayload) {
+  const payload = Buffer.from(approvePayload, "base64url");
+  const header = Buffer.from(JSON.stringify({ alg: "ES256", typ: "JWT" })).toString("base64url");
+  const input = `${header}.${payload.toString("base64url")}`;
+  const key = createPrivateKey(privateKeyPem);
+  const signature = sign("sha256", Buffer.from(input), { key, dsaEncoding: "ieee-p1363" });
+  return `${input}.${signature.toString("base64url")}`;
 }
 
 const base64ToHex = (value) => `0x${Buffer.from(value, "base64").toString("hex").padStart(64, "0")}`;

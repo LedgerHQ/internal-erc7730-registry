@@ -15,7 +15,10 @@
           "rules": [
             {
               "type": "SIGN_MESSAGE",
-              "steps": [{ "quorum": 2, "members": [10, 11] }]
+              "steps": [
+                { "quorum": 1, "members": ["Signing Operator"] },
+                { "quorum": 2, "members": [10, 11] }
+              ]
             }
           ]
         }

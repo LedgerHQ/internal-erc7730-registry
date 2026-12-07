@@ -41,6 +41,20 @@ export function loadVaultConfig(envFile) {
   return config;
 }
 
+/**
+ * The PEM private key of the API user, which approves the creation step of its requests:
+ * VAULT_ACCOUNT_SELF_MANAGED_SK (as Agora reads it), else the key file, else the
+ * agora-operator.pem that setup.sh writes next to agora.env.
+ */
+export function loadApiUserKey(envFile, keyFile) {
+  if (process.env.VAULT_ACCOUNT_SELF_MANAGED_SK) return process.env.VAULT_ACCOUNT_SELF_MANAGED_SK;
+  const file = keyFile ?? (envFile ? path.join(path.dirname(envFile), "agora-operator.pem") : null);
+  if (file === null || !fs.existsSync(file)) {
+    throw new Error("no key of the API user. Give it with --key, or set VAULT_ACCOUNT_SELF_MANAGED_SK.");
+  }
+  return fs.readFileSync(file, "utf8");
+}
+
 /** A minivault is a test Vault: its keys are not secret, so its attestations never go in the registry. */
 export const isMinivault = (gateway) => new URL(gateway).host.split(".").includes("minivault");
 

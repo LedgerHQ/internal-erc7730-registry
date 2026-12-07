@@ -10,8 +10,10 @@ The Ledger auditor (ADR-030) attests ERC-7730 descriptors like the EF registry's
 
 ## Who does what
 
-- **Signing Operator**, an API user, creates the requests with `attest.mjs`. It cannot approve.
-- **Two operators**, each with a Ledger device (10 and 11 on a minivault), approve in the Vault web UI. Vault signs after both.
+The account's `SIGN_MESSAGE` rule has two steps:
+
+1. **Signing Operator**, an API user, quorum 1. In Vault, the first step of a rule names who may create the request: without it, Vault answers `No Rule on this account matches this SIGN_MESSAGE request`. `attest.mjs` creates each request and approves this step with the API user's key, as `agora approve` does.
+2. **Two operators**, each with a Ledger device (10 and 11 on a minivault), quorum 2. They approve in the Vault web UI, and Vault signs after both. The API user is not a member of this step, so it cannot sign alone.
 
 ## Attest
 
@@ -20,7 +22,7 @@ npm ci
 node tools/auditor-signing/attest.mjs registry/<project>/<descriptor>.json [...]
 ```
 
-It creates one `SIGN_MESSAGE` request per descriptor on `VAULT_ACCOUNT_ID`. In the web UI, the approvers see the attestation: the EAS domain, the descriptor hash, and a note naming the descriptor. Once both approve, `attest.mjs` checks that the signature recovers to the account's address and writes the file.
+It creates one `SIGN_MESSAGE` request per descriptor on `VAULT_ACCOUNT_ID`, and approves its creation step with the API user's key (`--key`, else `VAULT_ACCOUNT_SELF_MANAGED_SK`, else the `agora-operator.pem` next to `agora.env`). In the web UI, the approvers see the attestation: the EAS domain, the descriptor hash, and a note naming the descriptor. Once both approve, `attest.mjs` checks that the signature recovers to the account's address and writes the file.
 
 The configuration is the `agora.env` that `setup.sh` writes (`--env`, or the workspace of `.minivault/.env` by default). `--dry-run` prints the attestations without Vault. `--help` lists the options.
 
@@ -44,7 +46,7 @@ Create the minivault from [vault-remote](https://remote.minivault.ledger-stg.com
 tools/auditor-signing/setup.sh <workspace> [--minivault <name or URL>]
 ```
 
-It onboards the workspace with emulated devices, creates the users and the account of `manifest.json` (2 of 2 by devices 10 and 11), writes `agora.env` and prints the web UI login links. It needs the revault CLI (`mise use -g npm:@ledgerhq/revault-cli@latest`), openssl, jq, xxd, and the [Agora](https://github.com/Ledger-Donjon/ledger-agora) binary to look up the account ID. Each workspace keeps its salt, keys, configuration and logs in `.minivault/<host>/<workspace>/`. It comes from LedgerHQ/crypto-assets-service#1711.
+It onboards the workspace with emulated devices, creates the users and the account of `manifest.json` (created by Signing Operator, approved 2 of 2 by devices 10 and 11), writes `agora.env` and prints the web UI login links. It needs the revault CLI (`mise use -g npm:@ledgerhq/revault-cli@latest`), openssl, jq, xxd, and the [Agora](https://github.com/Ledger-Donjon/ledger-agora) binary to look up the account ID. Each workspace keeps its salt, keys, configuration and logs in `.minivault/<host>/<workspace>/`. It comes from LedgerHQ/crypto-assets-service#1711.
 
 If the bake waits forever on "Waiting for inflight request to be processed", with the requests stuck in `INITIAL`, the minivault was created with another preset: create a new one with WebApp 2.
 

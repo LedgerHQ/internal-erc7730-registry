@@ -23,19 +23,23 @@ import {
   defaultEnvFile,
   defaultOutRoot,
   isMinivault,
+  loadApiUserKey,
   loadVaultConfig,
   registryDescriptor,
 } from "./lib/config.mjs";
-import { END_STATES, ethSignatureFromVault, makeVaultClient } from "./lib/vault.mjs";
+import { END_STATES, ethSignatureFromVault, makeVaultClient, signApiChallenge } from "./lib/vault.mjs";
 
 const USAGE = `Usage: node tools/auditor-signing/attest.mjs [options] <descriptor.json>...
 
-Creates one Vault SIGN_MESSAGE request per descriptor, with its EAS attestation (ERC-8176). Once
-the quorum approves a request, it checks the signature and writes the attestation file.
+Creates one Vault SIGN_MESSAGE request per descriptor, with its EAS attestation (ERC-8176), and
+approves its creation step as the API user. Once the operators approve a request, it checks the
+signature and writes the attestation file.
 
 Options:
   --env <file>      agora.env of the Vault workspace. Default: the workspace of .minivault/.env.
                     VAULT_* environment variables win over the file.
+  --key <file>      PEM key of the API user. Default: VAULT_ACCOUNT_SELF_MANAGED_SK, else the
+                    agora-operator.pem next to the env file.
   --out <dir>       Root of the written sigs/ tree. Default: .minivault/<host>/<workspace>/attestations,
                     which git ignores.
   --to-registry     Write next to the descriptors, in registry/<project>/sigs/. Refused for a
@@ -51,6 +55,7 @@ const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     env: { type: "string" },
+    key: { type: "string" },
     out: { type: "string" },
     "to-registry": { type: "boolean", default: false },
     timeout: { type: "string", default: "60" },
@@ -93,8 +98,11 @@ if (opts["dry-run"]) {
 }
 
 let config;
+let apiUserKey;
 try {
-  config = loadVaultConfig(opts.env ?? defaultEnvFile(repoRoot));
+  const envFile = opts.env ?? defaultEnvFile(repoRoot);
+  config = loadVaultConfig(envFile);
+  apiUserKey = loadApiUserKey(envFile, opts.key);
 } catch (error) {
   fail(error.message);
 }
@@ -136,6 +144,25 @@ async function writeAttestation(job) {
   return target;
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Approve the first step of the account's rule, the creation step, as the API user, as `agora
+ * approve` does. Vault gives the challenge once the request has left INITIAL.
+ */
+async function approveCreation(id) {
+  const until = Date.now() + 120_000;
+  while ((await vault.getRequest(id)).state === "INITIAL") {
+    if (Date.now() > until) throw new Error(`request ${id} did not leave INITIAL within 2 minutes`);
+    await sleep(2_000);
+  }
+  const challenge = await vault.getChallenge(id);
+  if (challenge?.challengeType !== "API" || typeof challenge.payload?.approve !== "string") {
+    throw new Error(`request ${id} has no API challenge to approve (type ${challenge?.challengeType})`);
+  }
+  await vault.approve(id, signApiChallenge(apiUserKey, challenge.payload.approve));
+}
+
 let failures = 0;
 try {
   for (const job of jobs) {
@@ -146,7 +173,8 @@ try {
         "Approve only after reviewing this exact version of the descriptor.",
     };
     job.request = await vault.createSignMessage(config.VAULT_ACCOUNT_ID, typedDataToSign(job.message), note);
-    console.log(`${job.descriptor}: request ${job.request.id} created, waiting for the approvals`);
+    await approveCreation(job.request.id);
+    console.log(`${job.descriptor}: request ${job.request.id} created, waiting for the operators' approvals`);
   }
 } catch (error) {
   fail(error.message);

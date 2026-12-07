@@ -2,6 +2,7 @@
 // The fixtures are a descriptor of the EF registry and its attestation by Cyfrin.
 
 import assert from "node:assert/strict";
+import { generateKeyPairSync, verify } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -21,7 +22,7 @@ import {
 } from "../lib/attestation.mjs";
 import { checkAttestation, listAttestationFiles } from "../lib/check.mjs";
 import { attestationPath, isMinivault, parseEnvFile, registryDescriptor } from "../lib/config.mjs";
-import { VaultError, ethSignatureFromVault, makeVaultClient } from "../lib/vault.mjs";
+import { VaultError, ethSignatureFromVault, makeVaultClient, signApiChallenge } from "../lib/vault.mjs";
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures");
 const DESCRIPTOR = "calldata-AggregationRouterV3.json";
@@ -99,6 +100,20 @@ describe("Vault signature", () => {
     await assert.rejects(
       ethSignatureFromVault({ r: b64(r), s: b64(s), v: v - 27 }, digest, "0x0000000000000000000000000000000000000001"),
     );
+  });
+});
+
+describe("API challenge", () => {
+  it("signs the decoded payload as a compact ES256 JWS that the API user's public key verifies", () => {
+    const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
+    const pem = privateKey.export({ type: "pkcs8", format: "pem" });
+    const payload = Buffer.from([0xf8, 0x01, 0x02, 0x03]).toString("base64url");
+    const jws = signApiChallenge(pem, payload);
+    const [header, body, signature] = jws.split(".");
+    assert.deepEqual(JSON.parse(Buffer.from(header, "base64url")), { alg: "ES256", typ: "JWT" });
+    assert.equal(body, payload);
+    const valid = verify("sha256", Buffer.from(`${header}.${body}`), { key: publicKey, dsaEncoding: "ieee-p1363" }, Buffer.from(signature, "base64url"));
+    assert.equal(valid, true);
   });
 });
 
