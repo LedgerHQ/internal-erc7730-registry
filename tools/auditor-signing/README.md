@@ -24,6 +24,23 @@ node tools/auditor-signing/attest.mjs registry/<project>/<descriptor>.json [...]
 
 It creates one `SIGN_MESSAGE` request per descriptor on `VAULT_ACCOUNT_ID`, and approves its creation step with the API user's key (`--key`, else `VAULT_ACCOUNT_SELF_MANAGED_SK`, else the `agora-operator.pem` next to `agora.env`). In the web UI, the approvers see the attestation: the EAS domain, the descriptor hash, and a note naming the descriptor. Once both approve, `attest.mjs` checks that the signature recovers to the account's address and writes the file.
 
+For each request, it prints the request ID and the descriptor hash. The requester sends both to the approvers.
+
+### Approving
+
+The web UI does not show the descriptor. It shows the EAS attestation, whose only link to the descriptor is the `data` field: the descriptor hash, keccak256 of the RFC 8785 canonical JSON. The note that names the descriptor is written by the requester, and Vault does not check it against what it signs. So the review happens before (the 5 steps of [`auditors/README.md`](../../auditors/README.md)), and the approval only confirms the reviewed version. Each approver, on their own machine:
+
+1. Checks out the version of the registry that they reviewed.
+2. Recomputes the hash:
+
+   ```bash
+   node tools/auditor-signing/attest.mjs --hash registry/<project>/<descriptor>.json
+   # 0x00a2…3de9  registry/<project>/<descriptor>.json
+   ```
+
+   `clearsig descriptor-hash registry/<project>/<descriptor>.json` gives the same hash with the EF auditors' tool, independently of this code.
+3. Opens the request in the web UI, and approves only if its `data` field is this exact hash, in full, and the rest is the EAS attestation: domain `EAS Attestation` 0.26 on chain 1, primary type `Attest`, schema `0xe023eef1…5c2` (ERC-8176). Otherwise, rejects it.
+
 The configuration is the `agora.env` that `setup.sh` writes (`--env`, or the workspace of `.minivault/.env` by default). `--dry-run` prints the attestations without Vault. `--help` lists the options.
 
 There is no batch mode. Signing many digests in one request needs a `RAW_SIGNING` account, and Vault lets only API users approve its rules (`Gov rule 0: User … is not an API`), so no device would approve.

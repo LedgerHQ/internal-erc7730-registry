@@ -46,6 +46,8 @@ Options:
                     minivault, and for a signer without a profile in auditors/.
   --timeout <min>   How long to wait for the approvals. Default: 60.
   --dry-run         Print the EIP-712 data and the UID of each attestation, without Vault.
+  --hash            Print the descriptor hash of each descriptor, without Vault: what the
+                    approvers compare with the data field of the request in Vault.
   -h, --help        Show this help.`;
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -60,6 +62,7 @@ const { values: opts, positionals } = parseArgs({
     "to-registry": { type: "boolean", default: false },
     timeout: { type: "string", default: "60" },
     "dry-run": { type: "boolean", default: false },
+    hash: { type: "boolean", default: false },
     help: { type: "boolean", short: "h", default: false },
   },
 });
@@ -88,6 +91,11 @@ try {
   });
 } catch (error) {
   fail(error.message);
+}
+
+if (opts.hash) {
+  for (const { descriptor, hash } of jobs) console.log(`${hash}  ${descriptor}`);
+  process.exit(0);
 }
 
 if (opts["dry-run"]) {
@@ -174,7 +182,10 @@ try {
     };
     job.request = await vault.createSignMessage(config.VAULT_ACCOUNT_ID, typedDataToSign(job.message), note);
     await approveCreation(job.request.id);
-    console.log(`${job.descriptor}: request ${job.request.id} created, waiting for the operators' approvals`);
+    console.log(
+      `${job.descriptor}: request ${job.request.id} created, descriptor hash ${job.hash}. ` +
+        "Send both to the approvers, then wait for their approvals.",
+    );
   }
 } catch (error) {
   fail(error.message);
