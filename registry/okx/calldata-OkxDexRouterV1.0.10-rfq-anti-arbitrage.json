@@ -25,6 +25,7 @@
         { "chainId": 1030, "address": "0x7ae91b984da4795d9fd88419d051d0842f8d3677" },
         { "chainId": 1088, "address": "0x472fc4f7fd3c9f06f0b8637c5505815ac80938ad" },
         { "chainId": 4200, "address": "0xd72f9af181a0eb1b8550a00124ecdb71bb758c89" },
+        { "chainId": 4663, "address": "0x6e2a35a7ad683cf634d91492d73bb7ff774c6919" },
         { "chainId": 5000, "address": "0x472fc4f7fd3c9f06f0b8637c5505815ac80938ad" },
         { "chainId": 7000, "address": "0xd72f9af181a0eb1b8550a00124ecdb71bb758c89" },
         { "chainId": 8453, "address": "0x67d03631fe51b741c0c00c4e16eb662ac84381df" },
