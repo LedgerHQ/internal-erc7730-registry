@@ -6,6 +6,7 @@
         { "chainId": 1, "address": "0x0000000000bbf5c5fd284e657f01bd000933c96d" },
         { "chainId": 10, "address": "0x0000000000bbf5c5fd284e657f01bd000933c96d" },
         { "chainId": 56, "address": "0x0000000000bbf5c5fd284e657f01bd000933c96d" },
+        { "chainId": 4663, "address": "0x0000000000bbf5c5fd284e657f01bd000933c96d" },
         { "chainId": 8453, "address": "0x0000000000bbf5c5fd284e657f01bd000933c96d" }
       ],
       "domain": { "name": "Portikus", "version": "2.0.0" }
