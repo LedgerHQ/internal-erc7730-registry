@@ -8,6 +8,71 @@ The Ledger auditor (ADR-030) attests ERC-7730 descriptors like the EF registry's
 | `check-sigs.mjs` | Checks the registry's attestations. CI runs it. |
 | `setup.sh`, `manifest.json` | Set up a test workspace on a minivault. |
 
+## What do we sign?
+
+We sign an **EIP-712 message** encapsulating an **EAS offchain attestation** (`Attest` struct), whose `data` field holds the hash of the ERC-7730 descriptor.
+
+Here is how it is built, from the inside out:
+
+1. **Descriptor hash (`data`)**: We take the ERC-7730 JSON descriptor, serialize it in canonical form (RFC 8785 JCS — sorted keys, no whitespace), and hash it with `keccak256`. This gives a 32-byte digest of the exact descriptor version.
+2. **EAS `Attest` struct** (defined in [`lib/attestation.mjs`](lib/attestation.mjs)): We wrap that hash with metadata so anyone can interpret and verify the claim:
+   - `data`: the 32-byte descriptor hash (the claim itself).
+   - `schema`: `0xe023eef1…5c2` (ERC-8176). Tells verifiers that `data` is an ERC-7730 descriptor hash — without it, those 32 bytes could mean anything.
+   - `time`: Unix timestamp of when the review was attested.
+   - `salt`: random 32 bytes, so the same descriptor can be attested again with a unique UID.
+   - `revocable` / `expirationTime`: whether the attestation can be revoked (`true`) and when it expires (`0` = never).
+   - `recipient` / `refUID`: unused here (zero address and zero `bytes32`).
+   - `version`: EAS offchain format version (`2`).
+3. **EIP-712 envelope**: We wrap the `Attest` struct as the `message` of an EIP-712 typed-data payload (`domain`, `types`, `primaryType: "Attest"`, `message`).
+
+```mermaid
+flowchart TB
+  subgraph EIP712["EIP-712 Envelope"]
+    direction TB
+    Domain["domain: EAS Attestation v0.26 (chainId 1)"]
+    Types["types & primaryType: Attest"]
+    subgraph Attest["message: EAS Attest struct"]
+      direction TB
+      Meta["version, schema (ERC-8176), time, salt, revocable, ..."]
+      Data["data: keccak256(canonical ERC-7730 JSON)"]
+    end
+  end
+```
+
+### How EIP-712 computes the signed digest
+
+Vault does not sign the raw JSON. Following EIP-712, it hashes the **domain** and the **message** separately using `hashStruct`, then combines them into a single 32-byte digest:
+
+- **`hashStruct(s) = keccak256(typeHash(s) || encodeData(s))`** turns any typed struct into a 32-byte hash:
+  - `typeHash(s)` is `keccak256` of the struct signature string (e.g. `Attest(uint16 version,bytes32 schema,address recipient,uint64 time,uint64 expirationTime,bool revocable,bytes32 refUID,bytes data,bytes32 salt)`). Hashing the field names and types commits to the structure, not just the values.
+  - `encodeData(s)` encodes each field as a 32-byte word: fixed-size types (`uint16`, `uint64`, `bool`, `address`, `bytes32`) are padded to 32 bytes; dynamic `bytes` (like `data`) are replaced by `keccak256(value)`; nested structs are hashed with `hashStruct`.
+- **`domainSeparator = hashStruct(EIP712Domain)`** hashes only the domain (`name`, `version`, `chainId`, `verifyingContract`). It is constant for all attestations on Ethereum mainnet EAS and prevents signatures from being replayed on another chain or app.
+- **`messageHash = hashStruct(Attest)`** hashes the `Attest` struct and changes with every descriptor.
+
+```mermaid
+flowchart LR
+  Domain["EIP712Domain<br/>(EAS mainnet)"] -->|"hashStruct"| DS["domainSeparator<br/>(32 bytes, constant)"]
+  Msg["Attest struct<br/>(with descriptor hash)"] -->|"hashStruct"| MH["messageHash<br/>(32 bytes, per descriptor)"]
+  DS --> Final["digest = keccak256(0x1901 || domainSeparator || messageHash)"]
+  MH --> Final
+  Final --> Sig["Signed by Vault HSM<br/>→ { v, r, s }"]
+```
+
+## Which keys are involved?
+
+Two different keys participate in the flow:
+
+### 1. The auditor signing key (signs the attestation)
+
+- **What it is:** An Ethereum (`secp256k1`) private key belonging to the Vault account (`VAULT_ACCOUNT_ID`). Its Ethereum address is the `signer` recorded in `sigs/` and registered in `auditors/`.
+- **Where it lives:** Inside the **Vault HSM**. It never leaves Vault — neither `attest.mjs` nor the human approvers ever see or hold it. Vault only uses it to sign once the 2-of-2 human approval quorum is met. *(On a minivault, the HSM is emulated from a local salt in `.minivault/`, which is why minivault keys are not secret.)*
+
+### 2. The Signing Operator key (creates the request)
+
+- **What it is:** A P-256 PEM private key (`agora-operator.pem` or `VAULT_ACCOUNT_SELF_MANAGED_SK`) belonging to the `Signing Operator` API user.
+- **Where it lives:** On the requester's machine (or CI/operator environment).
+- **What it can do:** Only create the `SIGN_MESSAGE` request and approve **Step 1** (the creation step) via an ES256 JWS challenge. It is not in Step 2, so **it cannot get anything signed on its own**.
+
 ## Who does what
 
 The account's `SIGN_MESSAGE` rule has two steps:
