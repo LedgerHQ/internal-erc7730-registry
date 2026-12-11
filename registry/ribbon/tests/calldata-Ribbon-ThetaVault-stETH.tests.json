@@ -40,7 +40,7 @@
     {
       "description": "withdrawInstantly (real onchain) - stETH vault",
       "rawTx": "0x02f8b10181848477359400847a47f3328302c3809453773e034d9784153471813dacaff53dbbb78e8c80b844c63218390000000000000000000000000000000000000000000000000137fe90258ac5ec0000000000000000000000000000000000000000000000000000000000000000c001a009ee2b63c052a00ed5c73003c476d746188c749fa2514bba9790cfa43ef4bf5ba03abd12e9b9c4d7f8ec2d633c08192aab57d1448b1a34af0a6e3e8bb437723c5d",
-      "expectedTexts": ["Instant Withdraw", "Vault", "Ribbon stETH Theta Vault", "Amount", "0.087818612815611372 ETH"]
+      "expectedTexts": ["Instant Withdraw", "Vault", "Ribbon stETH Theta Vault", "Amount", "0.087818612815611372 stETH"]
     },
     {
       "description": "initiateWithdraw (real onchain) - stETH vault",
