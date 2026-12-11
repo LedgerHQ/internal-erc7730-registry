@@ -21,7 +21,7 @@ import {
   typedDataToSign,
 } from "../lib/attestation.mjs";
 import { checkAttestation, listAttestationFiles } from "../lib/check.mjs";
-import { attestationPath, isMinivault, parseEnvFile, registryDescriptor } from "../lib/config.mjs";
+import { attestationPath, isMinivault, loadApiUserKey, parseEnvFile, registryDescriptor } from "../lib/config.mjs";
 import { VaultError, ethSignatureFromVault, makeVaultClient, signApiChallenge } from "../lib/vault.mjs";
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures");
@@ -160,6 +160,23 @@ describe("Vault client", () => {
     assert.equal(error.message, "Vault auth.authenticate failed (UNAUTHORIZED): Invalid API key");
     assert.doesNotMatch(error.message, /s3cret/);
   });
+
+  it("walks the pages of signed messages until one matches", async () => {
+    const pages = [];
+    const fetchImpl = async (url) => {
+      if (url.endsWith("/auth.authenticate")) return ok({ accessToken: jwt(Date.now() / 1000 + 3600) });
+      const { page } = JSON.parse(new URL(url).searchParams.get("input")).json;
+      pages.push(page);
+      const results = page === 1 ? [{ id: "a" }] : page === 2 ? [{ id: "b" }, { id: "c" }] : [];
+      return ok({ page, next: page < 3 ? page + 1 : null, prev: null, pageSize: 30, total: 3, results });
+    };
+    const vault = makeVaultClient({ gateway: "https://v.example/api", workspace: "ws", keyId: "k", keySecret: "s", fetchImpl });
+    assert.equal((await vault.findSignedMessage("acc", (sm) => sm.id === "c")).id, "c");
+    assert.deepEqual(pages, [1, 2]);
+    pages.length = 0;
+    assert.equal(await vault.findSignedMessage("acc", (sm) => sm.id === "z"), undefined);
+    assert.deepEqual(pages, [1, 2, 3]);
+  });
 });
 
 describe("check of the registry's attestations", () => {
@@ -228,5 +245,23 @@ describe("configuration", () => {
       attestationPath("/out", "registry/1inch/calldata-AggregationRouterV3.json", CYFRIN),
       `/out/registry/1inch/sigs/${SIG}`,
     );
+  });
+
+  it("prefers the --key file to VAULT_ACCOUNT_SELF_MANAGED_SK, and that to agora-operator.pem", (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "auditor-signing-"));
+    const env = path.join(dir, "agora.env");
+    fs.writeFileSync(path.join(dir, "agora-operator.pem"), "default");
+    fs.writeFileSync(path.join(dir, "other.pem"), "explicit");
+    const saved = process.env.VAULT_ACCOUNT_SELF_MANAGED_SK;
+    t.after(() => {
+      if (saved === undefined) delete process.env.VAULT_ACCOUNT_SELF_MANAGED_SK;
+      else process.env.VAULT_ACCOUNT_SELF_MANAGED_SK = saved;
+    });
+    process.env.VAULT_ACCOUNT_SELF_MANAGED_SK = "from-env";
+    assert.equal(loadApiUserKey(env, path.join(dir, "other.pem")), "explicit");
+    assert.equal(loadApiUserKey(env, undefined), "from-env");
+    delete process.env.VAULT_ACCOUNT_SELF_MANAGED_SK;
+    assert.equal(loadApiUserKey(env, undefined), "default");
+    assert.throws(() => loadApiUserKey(env, path.join(dir, "missing.pem")), /no key of the API user/);
   });
 });

@@ -34,9 +34,11 @@ jobs:
             package.json
             package-lock.json
 
+      # any_modified, not any_changed: it includes deletions. Removing an auditor profile or a
+      # descriptor must re-run the check, which then flags the attestations left behind.
       - name: Setup node
         timeout-minutes: 10
-        if: steps.changed-files.outputs.any_changed == 'true'
+        if: steps.changed-files.outputs.any_modified == 'true'
         uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -44,19 +46,19 @@ jobs:
 
       - name: Install dependencies
         timeout-minutes: 10
-        if: steps.changed-files.outputs.any_changed == 'true'
+        if: steps.changed-files.outputs.any_modified == 'true'
         run: npm ci
 
       - name: Test the attestation tools
         timeout-minutes: 5
-        if: steps.changed-files.outputs.any_changed == 'true'
+        if: steps.changed-files.outputs.any_modified == 'true'
         run: node --test tools/auditor-signing/test/auditor-signing.test.mjs
 
       # Every attestation, not only the changed ones: a descriptor change leaves its attestation
       # stale. A signer needs a profile in auditors/, so a minivault (test) attestation fails here.
       - name: Check every attestation of the registry
         timeout-minutes: 5
-        if: steps.changed-files.outputs.any_changed == 'true'
+        if: steps.changed-files.outputs.any_modified == 'true'
         run: node tools/auditor-signing/check-sigs.mjs
 
   validate_descriptors:

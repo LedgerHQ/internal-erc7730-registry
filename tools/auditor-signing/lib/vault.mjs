@@ -79,10 +79,18 @@ export function makeVaultClient({ gateway, workspace, keyId, keySecret, fetchImp
     getChallenge: async (id) => (await call("query", "requests.getChallenge", { id })).challenge,
     /** Approve a step of a request as the API user, with its signature of the challenge. */
     approve: (id, signature) => call("mutation", "requests.approve", { id, data: { challengeType: "API", signature } }),
-    /** The latest signed messages of an account. */
-    listSignedMessages: async (accountId) => {
-      const page = await call("query", "signedMessages.list", { accountId, pageSize: PAGE_SIZE });
-      return Array.isArray(page) ? page : page.results;
+    /**
+     * The first signed message of an account that matches, or undefined. It walks the pages
+     * (revault's `page`/`next`) until it finds one, as the list holds every message of the account.
+     */
+    findSignedMessage: async (accountId, matches) => {
+      for (let page = 1; page !== null; ) {
+        const result = await call("query", "signedMessages.list", { accountId, page, pageSize: PAGE_SIZE });
+        const found = (Array.isArray(result) ? result : result.results).find(matches);
+        if (found !== undefined) return found;
+        page = Array.isArray(result) ? null : (result.next ?? null);
+      }
+      return undefined;
     },
   };
 }

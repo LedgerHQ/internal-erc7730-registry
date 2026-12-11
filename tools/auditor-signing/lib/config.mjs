@@ -42,12 +42,14 @@ export function loadVaultConfig(envFile) {
 }
 
 /**
- * The PEM private key of the API user, which approves the creation step of its requests:
- * VAULT_ACCOUNT_SELF_MANAGED_SK (as Agora reads it), else the key file, else the
+ * The PEM private key of the API user, which approves the creation step of its requests: the key
+ * file given with --key, else VAULT_ACCOUNT_SELF_MANAGED_SK (as Agora reads it), else the
  * agora-operator.pem that setup.sh writes next to agora.env.
  */
 export function loadApiUserKey(envFile, keyFile) {
-  if (process.env.VAULT_ACCOUNT_SELF_MANAGED_SK) return process.env.VAULT_ACCOUNT_SELF_MANAGED_SK;
+  if (keyFile === undefined || keyFile === null) {
+    if (process.env.VAULT_ACCOUNT_SELF_MANAGED_SK) return process.env.VAULT_ACCOUNT_SELF_MANAGED_SK;
+  }
   const file = keyFile ?? (envFile ? path.join(path.dirname(envFile), "agora-operator.pem") : null);
   if (file === null || !fs.existsSync(file)) {
     throw new Error("no key of the API user. Give it with --key, or set VAULT_ACCOUNT_SELF_MANAGED_SK.");

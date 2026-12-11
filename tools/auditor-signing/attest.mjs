@@ -136,7 +136,8 @@ const vault = makeVaultClient({
 });
 
 async function writeAttestation(job) {
-  const signed = (await vault.listSignedMessages(config.VAULT_ACCOUNT_ID)).find(
+  const signed = await vault.findSignedMessage(
+    config.VAULT_ACCOUNT_ID,
     (sm) => sm.type === "EIP712" && sm.data?.message?.salt === job.message.salt && sm.data?.message?.data === job.hash,
   );
   if (signed === undefined) throw new Error("Vault executed the request, but its signed message is not listed");
