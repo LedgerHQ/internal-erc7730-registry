@@ -1,0 +1,2097 @@
+{
+  "$schema": "../../../specs/erc7730-tests.schema.json",
+  "tests": [
+    {
+      "description": "Ethereum: invite-user/founder-self",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "founder",
+          "userIsAdmin": true,
+          "userPosition": "admin",
+          "expiresAt": "1800086400",
+          "authId": "vec-create-acme"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "founder",
+        "Admin rights",
+        "true",
+        "Position",
+        "admin",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Ethereum: invite-user/member",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "alice",
+          "userIsAdmin": false,
+          "userPosition": "Engineer",
+          "expiresAt": "1800086400",
+          "authId": "vec-add-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "alice",
+        "Admin rights",
+        "false",
+        "Position",
+        "Engineer",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Ethereum: invite-user/admin-seat",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "bob",
+          "userIsAdmin": true,
+          "userPosition": "CFO",
+          "expiresAt": "1800086400",
+          "authId": "vec-add-bob"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "bob",
+        "Admin rights",
+        "true",
+        "Position",
+        "CFO",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Ethereum: invite-user/empty-position",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "dana",
+          "userIsAdmin": false,
+          "userPosition": "",
+          "expiresAt": "1800086400",
+          "authId": "vec-add-dana"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "dana",
+        "Admin rights",
+        "false",
+        "Position",
+        "",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Ethereum: invite-user/unicode-company",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e",
+          "callerId": "carol",
+          "userId": "carol",
+          "userIsAdmin": true,
+          "userPosition": "admin",
+          "expiresAt": "1800086400",
+          "authId": "vec-create-unicode"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e",
+        "Invited by",
+        "carol",
+        "Member ID",
+        "carol",
+        "Admin rights",
+        "true",
+        "Position",
+        "admin",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Robinhood: invite-user/founder-self",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "founder",
+          "userIsAdmin": true,
+          "userPosition": "admin",
+          "expiresAt": "1800086400",
+          "authId": "vec-create-acme"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "founder",
+        "Admin rights",
+        "true",
+        "Position",
+        "admin",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Robinhood: invite-user/member",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "alice",
+          "userIsAdmin": false,
+          "userPosition": "Engineer",
+          "expiresAt": "1800086400",
+          "authId": "vec-add-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "alice",
+        "Admin rights",
+        "false",
+        "Position",
+        "Engineer",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Robinhood: invite-user/admin-seat",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "bob",
+          "userIsAdmin": true,
+          "userPosition": "CFO",
+          "expiresAt": "1800086400",
+          "authId": "vec-add-bob"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "bob",
+        "Admin rights",
+        "true",
+        "Position",
+        "CFO",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Robinhood: invite-user/empty-position",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "callerId": "founder",
+          "userId": "dana",
+          "userIsAdmin": false,
+          "userPosition": "",
+          "expiresAt": "1800086400",
+          "authId": "vec-add-dana"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Invited by",
+        "founder",
+        "Member ID",
+        "dana",
+        "Admin rights",
+        "false",
+        "Position",
+        "",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Robinhood: invite-user/unicode-company",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "InviteUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "callerId",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "userIsAdmin",
+              "type": "bool"
+            },
+            {
+              "name": "userPosition",
+              "type": "string"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "InviteUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e",
+          "callerId": "carol",
+          "userId": "carol",
+          "userIsAdmin": true,
+          "userPosition": "admin",
+          "expiresAt": "1800086400",
+          "authId": "vec-create-unicode"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e",
+        "Invited by",
+        "carol",
+        "Member ID",
+        "carol",
+        "Admin rights",
+        "true",
+        "Position",
+        "admin",
+        "Expires",
+        "2027-01-16 08:00:00 AM UTC"
+      ]
+    },
+    {
+      "description": "Ethereum: remove-user/member",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RemoveUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "removedUserId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RemoveUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "removedUserId": "dana",
+          "authId": "vec-remove-dana"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "dana"
+      ]
+    },
+    {
+      "description": "Ethereum: remove-user/admin",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RemoveUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "removedUserId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RemoveUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "removedUserId": "bob",
+          "authId": "vec-remove-bob"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "bob"
+      ]
+    },
+    {
+      "description": "Robinhood: remove-user/member",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RemoveUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "removedUserId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RemoveUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "removedUserId": "dana",
+          "authId": "vec-remove-dana"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "dana"
+      ]
+    },
+    {
+      "description": "Robinhood: remove-user/admin",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RemoveUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "removedUserId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RemoveUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "removedUserId": "bob",
+          "authId": "vec-remove-bob"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "bob"
+      ]
+    },
+    {
+      "description": "Ethereum: rotate-user/self",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RotateUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "newAddress",
+              "type": "address"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RotateUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "userId": "alice",
+          "newAddress": "0xf65A27FBF56cdb03614f52FCD94a96658f8F176D",
+          "authId": "vec-rotate-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "alice",
+        "New key",
+        "0xf65A27FBF56cdb03614f52FCD94a96658f8F176D"
+      ]
+    },
+    {
+      "description": "Ethereum: rotate-user/recovery",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RotateUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "newAddress",
+              "type": "address"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RotateUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "userId": "alice",
+          "newAddress": "0x0e17303Dce73c4AB2966858a11BC49F6E54ca561",
+          "authId": "vec-recover-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "alice",
+        "New key",
+        "0x0e17303Dce73c4AB2966858a11BC49F6E54ca561"
+      ]
+    },
+    {
+      "description": "Robinhood: rotate-user/self",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RotateUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "newAddress",
+              "type": "address"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RotateUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "userId": "alice",
+          "newAddress": "0xf65A27FBF56cdb03614f52FCD94a96658f8F176D",
+          "authId": "vec-rotate-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "alice",
+        "New key",
+        "0xf65A27FBF56cdb03614f52FCD94a96658f8F176D"
+      ]
+    },
+    {
+      "description": "Robinhood: rotate-user/recovery",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RotateUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "newAddress",
+              "type": "address"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RotateUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "userId": "alice",
+          "newAddress": "0x0e17303Dce73c4AB2966858a11BC49F6E54ca561",
+          "authId": "vec-recover-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "alice",
+        "New key",
+        "0x0e17303Dce73c4AB2966858a11BC49F6E54ca561"
+      ]
+    },
+    {
+      "description": "Ethereum: complete-onboarding/acme",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "CompleteOnboarding": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "CompleteOnboarding",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "authId": "vec-lock-acme"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme"
+      ]
+    },
+    {
+      "description": "Ethereum: complete-onboarding/unicode",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "CompleteOnboarding": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "CompleteOnboarding",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e",
+          "authId": "vec-lock-unicode"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e"
+      ]
+    },
+    {
+      "description": "Robinhood: complete-onboarding/acme",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "CompleteOnboarding": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "CompleteOnboarding",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "authId": "vec-lock-acme"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme"
+      ]
+    },
+    {
+      "description": "Robinhood: complete-onboarding/unicode",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "CompleteOnboarding": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "CompleteOnboarding",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e",
+          "authId": "vec-lock-unicode"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "\u00dcn\u00efc\u00f6d\u00e9 Ltd \u2014 \u682a\u5f0f\u4f1a\u793e"
+      ]
+    },
+    {
+      "description": "Ethereum: transaction-policy-activation/mint",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "TransactionPolicyActivation": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "policyId",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "policyType",
+              "type": "string"
+            },
+            {
+              "name": "signerIds",
+              "type": "string[]"
+            },
+            {
+              "name": "threshold",
+              "type": "uint256"
+            },
+            {
+              "name": "wrapper",
+              "type": "address"
+            },
+            {
+              "name": "func",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "TransactionPolicyActivation",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "policyId": "treasury",
+          "title": "Treasury",
+          "policyType": "Treasury_Management",
+          "signerIds": [
+            "alice"
+          ],
+          "threshold": "1",
+          "wrapper": "0x7e57000000000000000000000000000000000002",
+          "func": "mint-token",
+          "authId": "vec-activate-treasury"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Policy",
+        "Treasury",
+        "Policy ID",
+        "treasury",
+        "Policy type",
+        "Treasury_Management",
+        "Signer",
+        "alice",
+        "Signatures required",
+        "1",
+        "Contract",
+        "0x7e57000000000000 000000000000000000 000002",
+        "Function",
+        "mint-token"
+      ]
+    },
+    {
+      "description": "Robinhood: transaction-policy-activation/mint",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "TransactionPolicyActivation": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "policyId",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "policyType",
+              "type": "string"
+            },
+            {
+              "name": "signerIds",
+              "type": "string[]"
+            },
+            {
+              "name": "threshold",
+              "type": "uint256"
+            },
+            {
+              "name": "wrapper",
+              "type": "address"
+            },
+            {
+              "name": "func",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "TransactionPolicyActivation",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "policyId": "treasury",
+          "title": "Treasury",
+          "policyType": "Treasury_Management",
+          "signerIds": [
+            "alice"
+          ],
+          "threshold": "1",
+          "wrapper": "0x7e57000000000000000000000000000000000002",
+          "func": "mint-token",
+          "authId": "vec-activate-treasury"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Policy",
+        "Treasury",
+        "Policy ID",
+        "treasury",
+        "Policy type",
+        "Treasury_Management",
+        "Signer",
+        "alice",
+        "Signatures required",
+        "1",
+        "Contract",
+        "0x7e57000000000000 000000000000000000 000002",
+        "Function",
+        "mint-token"
+      ]
+    },
+    {
+      "description": "Ethereum: policy-deactivation/stipend",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "PolicyDeactivation": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "policyId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "PolicyDeactivation",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "policyId": "stipend",
+          "authId": "vec-deactivate-stipend"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Policy ID",
+        "stipend"
+      ]
+    },
+    {
+      "description": "Ethereum: policy-deactivation/empty-auth-id",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "PolicyDeactivation": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "policyId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "PolicyDeactivation",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "policyId": "treasury",
+          "authId": ""
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Policy ID",
+        "treasury"
+      ]
+    },
+    {
+      "description": "Robinhood: policy-deactivation/stipend",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "PolicyDeactivation": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "policyId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "PolicyDeactivation",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "policyId": "stipend",
+          "authId": "vec-deactivate-stipend"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Policy ID",
+        "stipend"
+      ]
+    },
+    {
+      "description": "Robinhood: policy-deactivation/empty-auth-id",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "PolicyDeactivation": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "policyId",
+              "type": "string"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "PolicyDeactivation",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "policyId": "treasury",
+          "authId": ""
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Policy ID",
+        "treasury"
+      ]
+    },
+    {
+      "description": "Ethereum: new key resolves from ENS",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RotateUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "newAddress",
+              "type": "address"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RotateUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "0xD59eFC1803Fb72231Db0B6A872a9c22D8A0102C0"
+        },
+        "message": {
+          "company": "Acme",
+          "userId": "alice",
+          "newAddress": "0x8CE75d56a7A83442C4588b5D8cDB9EE4E78dC4A8",
+          "authId": "vec-rotate-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "alice",
+        "New key",
+        "0x8CE75d56a7A83442 C4588b5D8cDB9EE4E7 8dC4A8"
+      ]
+    },
+    {
+      "description": "Robinhood: new key resolves from local name",
+      "data": {
+        "types": {
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            },
+            {
+              "name": "verifyingContract",
+              "type": "address"
+            }
+          ],
+          "RotateUser": [
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "userId",
+              "type": "string"
+            },
+            {
+              "name": "newAddress",
+              "type": "address"
+            },
+            {
+              "name": "authId",
+              "type": "string"
+            }
+          ]
+        },
+        "primaryType": "RotateUser",
+        "domain": {
+          "name": "Cofund",
+          "version": "1",
+          "chainId": 4663,
+          "verifyingContract": "0xF3B43952BcC2560789be8076529df8F908cEf535"
+        },
+        "message": {
+          "company": "Acme",
+          "userId": "alice",
+          "newAddress": "0x1C6A8B23670c208f43fDAa0C922d682116D8F471",
+          "authId": "vec-rotate-alice"
+        }
+      },
+      "expectedTexts": [
+        "Company",
+        "Acme",
+        "Member ID",
+        "alice",
+        "New key",
+        "0x1C6A8B23670c208f 43fDAa0C922d682116 D8F471"
+      ]
+    }
+  ]
+}
