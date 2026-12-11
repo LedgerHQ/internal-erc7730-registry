@@ -56,6 +56,12 @@
             "visible": "always"
           },
           {
+            "label": "Add rewards to stake",
+            "format": "raw",
+            "path": "stakeRewards",
+            "visible": "always"
+          },
+          {
             "label": "Lockup ID",
             "format": "raw",
             "path": "lockupId",
