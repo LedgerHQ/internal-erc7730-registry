@@ -269,6 +269,14 @@ jobs:
           tests = json.load(open(sys.argv[1]))["tests"]
           scenario = {"group": "registry", "name": os.environ["SCENARIO"], "action": os.environ["ACTION"],
                       "devices": [os.environ["DEVICE"]], "coinApp": "Ethereum", "mode": "parallel", "cases": tests}
+          # From Ethereum 1.24.0 the signer goes through EIP-712 V2, which loads its descriptors from CAL: the
+          # descriptor API is never asked, so CAL's version would be tested instead of the PR's. 1.23.0 is the last app
+          # signed through V1; it ships under these OS versions (as pinned in the tester's own V1 scenarios). The tester
+          # accepts an OS map only for the scenario's own devices, so pin the one device of this job.
+          if os.environ["ACTION"] == "signTypedData":
+              v1_os = {"stax": "1.11.0", "nanox": "2.8.0", "flex": "1.7.0"}
+              scenario["osVersion"] = v1_os[os.environ["DEVICE"]]
+              scenario["appVersion"] = "1.23.0"
           json.dump(scenario, open(sys.argv[2], "w"), indent=1)
           EOF
           echo "SCENARIO=$SCENARIO" >> $GITHUB_ENV
