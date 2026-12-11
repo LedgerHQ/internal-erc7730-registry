@@ -52,15 +52,20 @@ function resolve(descriptor, baseDir, root, seen, depth) {
   return merge(own, base);
 }
 
+// An own data property, even for a JSON key such as "__proto__", which `obj[key] = value` would
+// turn into a prototype change instead.
+const setKey = (obj, key, value) =>
+  Object.defineProperty(obj, key, { value, enumerable: true, writable: true, configurable: true });
+
 /** Deep merge of `overlay` (the including file, which wins) over `base`. */
 function merge(overlay, base) {
   if (!isObject(overlay) || !isObject(base)) return overlay;
   const merged = { ...base };
   for (const [key, value] of Object.entries(overlay)) {
-    if (!Object.hasOwn(merged, key)) merged[key] = value;
+    if (!Object.hasOwn(merged, key)) setKey(merged, key, value);
     else if (key === "fields" && Array.isArray(value) && Array.isArray(merged[key])) {
-      merged[key] = mergeFields(value, merged[key]);
-    } else merged[key] = merge(value, merged[key]);
+      setKey(merged, key, mergeFields(value, merged[key]));
+    } else setKey(merged, key, merge(value, merged[key]));
   }
   return merged;
 }

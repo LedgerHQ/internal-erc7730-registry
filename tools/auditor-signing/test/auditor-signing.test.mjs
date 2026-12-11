@@ -115,6 +115,15 @@ describe("includes (ERC-8176 hashes the resolved descriptor)", () => {
     assert.notEqual(descriptorHash(path.join(root, "registry/p/calldata-x.json"), root), before);
   });
 
+  it("keeps a __proto__ key as a JSON key when merging", () => {
+    const root = tree({ "base.json": { metadata: { constants: { a: 1 } } } });
+    const text = (v) => `{"includes":"base.json","metadata":{"constants":{"__proto__":${v}}}}`;
+    const resolved = (v) => resolveIncludes(JSON.parse(text(v)), root, root);
+    assert.ok(Object.hasOwn(resolved(1).metadata.constants, "__proto__"));
+    assert.equal(canonicalize(resolved(1)), '{"metadata":{"constants":{"__proto__":1,"a":1}}}');
+    assert.notEqual(canonicalize(resolved(1)), canonicalize(resolved(2)));
+  });
+
   it("refuses cycles, URIs, paths out of the root and duplicate field paths", () => {
     const root = tree({ "registry/a.json": { includes: "b.json" }, "registry/b.json": { includes: "a.json" } });
     assert.throws(() => descriptorHash(path.join(root, "registry/a.json"), root), /circular includes/);

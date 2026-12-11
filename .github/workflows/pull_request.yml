@@ -29,13 +29,15 @@ jobs:
         with:
           files: |
             registry/**
+            ercs/**
             auditors/**
             tools/auditor-signing/**
             package.json
             package-lock.json
 
       # any_modified, not any_changed: it includes deletions. Removing an auditor profile or a
-      # descriptor must re-run the check, which then flags the attestations left behind.
+      # descriptor must re-run the check, which then flags the attestations left behind. ercs/**
+      # is in the filter because descriptors include its files, which changes their hashes.
       - name: Setup node
         timeout-minutes: 10
         if: steps.changed-files.outputs.any_modified == 'true'
