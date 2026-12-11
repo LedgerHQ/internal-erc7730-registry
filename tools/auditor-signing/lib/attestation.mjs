@@ -1,6 +1,9 @@
 // ERC-8176 descriptor hash and EAS offchain attestation, in the format of the registry's
 // registry/<project>/sigs/<descriptor>.eip155-1-<signer>.json files.
 
+import fs from "node:fs";
+import path from "node:path";
+import { resolveIncludes } from "./includes.mjs";
 import { encodePacked, getAddress, hashTypedData, keccak256, recoverAddress, toHex } from "viem";
 
 /** EAS schema of ERC-8176 descriptor attestations: the data is the descriptor hash. */
@@ -39,6 +42,12 @@ const OFFCHAIN_VERSION = 2;
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 const ZERO_BYTES32 = `0x${"0".repeat(64)}`;
 
+/** A JCS string: RFC 8785 §3.2.2.2 refuses lone surrogates, which JSON.parse lets through. */
+function canonicalString(value) {
+  if (!value.isWellFormed()) throw new Error(`JCS cannot represent a lone surrogate in ${JSON.stringify(value)}`);
+  return JSON.stringify(value);
+}
+
 /**
  * RFC 8785 (JCS) canonical form of parsed JSON: object keys sorted by UTF-16 code units, no
  * whitespace, and the ECMAScript serialization of strings and numbers, which JCS adopts.
@@ -48,16 +57,20 @@ export function canonicalize(value) {
     if (typeof value === "number" && !Number.isFinite(value)) {
       throw new Error(`JCS cannot represent the number ${value}`);
     }
-    return JSON.stringify(value);
+    return typeof value === "string" ? canonicalString(value) : JSON.stringify(value);
   }
   if (Array.isArray(value)) return `[${value.map(canonicalize).join(",")}]`;
   const keys = Object.keys(value).sort();
-  return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalize(value[key])}`).join(",")}}`;
+  return `{${keys.map((key) => `${canonicalString(key)}:${canonicalize(value[key])}`).join(",")}}`;
 }
 
-/** ERC-8176 descriptor hash: keccak256 of the JCS form of the descriptor JSON, not of the file bytes. */
-export function descriptorHash(descriptorJsonText) {
-  return keccak256(toHex(canonicalize(JSON.parse(descriptorJsonText))));
+/**
+ * ERC-8176 descriptor hash of a descriptor file: keccak256 of the JCS form of the descriptor with
+ * its `includes` resolved (see includes.mjs), not of the file bytes. Includes must stay in `root`.
+ */
+export function descriptorHash(file, root) {
+  const descriptor = JSON.parse(fs.readFileSync(file, "utf8"));
+  return keccak256(toHex(canonicalize(resolveIncludes(descriptor, path.dirname(path.resolve(file)), root))));
 }
 
 /** The EAS message of an attestation of the given descriptor hash. */

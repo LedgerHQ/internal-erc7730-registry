@@ -14,7 +14,7 @@ We sign an **EIP-712 message** encapsulating an **EAS offchain attestation** (`A
 
 Here is how it is built, from the inside out:
 
-1. **Descriptor hash (`data`)**: We take the ERC-7730 JSON descriptor, serialize it in canonical form (RFC 8785 JCS — sorted keys, no whitespace), and hash it with `keccak256`. This gives a 32-byte digest of the exact descriptor version.
+1. **Descriptor hash (`data`)**: We take the ERC-7730 JSON descriptor, merge in the files it `includes` (recursively, with the ERC-7730 merge rules, as ERC-8176 and clearsig do), serialize the result in canonical form (RFC 8785 JCS — sorted keys, no whitespace), and hash it with `keccak256`. This gives a 32-byte digest of the exact descriptor version, included files too: changing a shared file changes the hash of every descriptor that includes it.
 2. **EAS `Attest` struct** (defined in [`lib/attestation.mjs`](lib/attestation.mjs)): We wrap that hash with metadata so anyone can interpret and verify the claim:
    - `data`: the 32-byte descriptor hash (the claim itself).
    - `schema`: `0xe023eef1…5c2` (ERC-8176). Tells verifiers that `data` is an ERC-7730 descriptor hash — without it, those 32 bytes could mean anything.
@@ -34,7 +34,7 @@ flowchart TB
     subgraph Attest["message: EAS Attest struct"]
       direction TB
       Meta["version, schema (ERC-8176), time, salt, revocable, ..."]
-      Data["data: keccak256(canonical ERC-7730 JSON)"]
+      Data["data: keccak256(canonical ERC-7730 JSON, includes resolved)"]
     end
   end
 ```
@@ -93,7 +93,7 @@ For each request, it prints the request ID and the descriptor hash. The requeste
 
 ### Approving
 
-The web UI does not show the descriptor. It shows the EAS attestation, whose only link to the descriptor is the `data` field: the descriptor hash, keccak256 of the RFC 8785 canonical JSON. The note that names the descriptor is written by the requester, and Vault does not check it against what it signs. So the review happens before (the 5 steps of [`auditors/README.md`](../../auditors/README.md)), and the approval only confirms the reviewed version. Each approver, on their own machine:
+The web UI does not show the descriptor. It shows the EAS attestation, whose only link to the descriptor is the `data` field: the descriptor hash, keccak256 of the RFC 8785 canonical JSON with its includes resolved. The note that names the descriptor is written by the requester, and Vault does not check it against what it signs. So the review happens before (the 5 steps of [`auditors/README.md`](../../auditors/README.md)), and the approval only confirms the reviewed version. Each approver, on their own machine:
 
 1. Checks out the version of the registry that they reviewed.
 2. Recomputes the hash:

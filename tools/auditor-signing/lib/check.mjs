@@ -34,6 +34,7 @@ export function listAttestationFiles(repoRoot) {
 }
 
 const sameJson = (a, b) => canonicalize(a) === canonicalize(b);
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 
 /**
  * The problems of one attestation file, given relative to the repository root. An empty list means
@@ -73,7 +74,9 @@ export async function checkAttestation(repoRoot, sigFile) {
   }
 
   const { sig } = file;
-  if (!sameJson(sig.domain, EAS_DOMAIN) || String(sig.domain?.chainId) !== chainId) {
+  // The chain ID may be a string or a number: both sign the same digest.
+  const domain = isObject(sig.domain) ? { ...sig.domain, chainId: String(sig.domain.chainId) } : sig.domain;
+  if (!sameJson(domain, EAS_DOMAIN) || domain?.chainId !== chainId) {
     problems.push("the EIP-712 domain is not the EAS one of the file name's chain");
   }
   if (!sameJson(sig.types, ATTEST_TYPES) || sig.primaryType !== "Attest") {
@@ -84,8 +87,16 @@ export async function checkAttestation(repoRoot, sigFile) {
   const descriptorFile = path.posix.join(path.posix.dirname(dir), `${descriptor}.json`);
   if (!fs.existsSync(path.join(repoRoot, descriptorFile))) {
     problems.push(`${descriptorFile} does not exist. Remove the attestations of a removed descriptor.`);
-  } else if (sig.message.data !== descriptorHash(fs.readFileSync(path.join(repoRoot, descriptorFile), "utf8"))) {
-    problems.push(`it attests another version of ${descriptorFile}. The auditor must attest the new version.`);
+  } else {
+    let hash;
+    try {
+      hash = descriptorHash(path.join(repoRoot, descriptorFile), repoRoot);
+    } catch (error) {
+      problems.push(`cannot hash ${descriptorFile}: ${error.message}`);
+    }
+    if (hash !== undefined && sig.message.data !== hash) {
+      problems.push(`it attests another version of ${descriptorFile}. The auditor must attest the new version.`);
+    }
   }
 
   try {

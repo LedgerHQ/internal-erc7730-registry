@@ -85,7 +85,7 @@ try {
   const time = Math.floor(Date.now() / 1000);
   jobs = positionals.map((file) => {
     const descriptor = registryDescriptor(repoRoot, file);
-    const hash = descriptorHash(fs.readFileSync(path.join(repoRoot, descriptor), "utf8"));
+    const hash = descriptorHash(path.join(repoRoot, descriptor), repoRoot);
     const message = attestMessage({ hash, time, salt: toHex(randomBytes(32)) });
     return { descriptor, hash, message, uid: offchainUid(message) };
   });

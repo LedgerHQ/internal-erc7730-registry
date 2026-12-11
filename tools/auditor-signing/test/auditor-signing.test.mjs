@@ -21,6 +21,7 @@ import {
   typedDataToSign,
 } from "../lib/attestation.mjs";
 import { checkAttestation, listAttestationFiles } from "../lib/check.mjs";
+import { resolveIncludes } from "../lib/includes.mjs";
 import { attestationPath, isMinivault, loadApiUserKey, parseEnvFile, registryDescriptor } from "../lib/config.mjs";
 import { VaultError, ethSignatureFromVault, makeVaultClient, signApiChallenge } from "../lib/vault.mjs";
 
@@ -47,11 +48,87 @@ describe("canonicalize (RFC 8785)", () => {
     const parsed = JSON.parse('{ "b": [1E21, 0.000001, -0, 10.0], "a": { "y": null, "x": true } }');
     assert.equal(canonicalize(parsed), '{"a":{"x":true,"y":null},"b":[1e+21,0.000001,0,10]}');
   });
+
+  it("refuses lone surrogates in values and keys, as RFC 8785 section 3.2.2.2 does", () => {
+    assert.throws(() => canonicalize(JSON.parse('{"label":"\\ud800"}')), /lone surrogate/);
+    assert.throws(() => canonicalize(JSON.parse('{"\\udc00":1}')), /lone surrogate/);
+    assert.equal(canonicalize(JSON.parse('{"e":"\\ud83d\\ude00"}')), '{"e":"😀"}');
+  });
+});
+
+describe("includes (ERC-8176 hashes the resolved descriptor)", () => {
+  const tree = (files) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "auditor-signing-"));
+    for (const [file, json] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+      fs.writeFileSync(path.join(root, file), JSON.stringify(json));
+    }
+    return root;
+  };
+  const common = {
+    metadata: { owner: "Common", info: { url: "https://a" } },
+    display: {
+      formats: {
+        "f()": {
+          fields: [
+            { path: "a", label: "A", format: "raw" },
+            { path: "b", label: "B" },
+          ],
+        },
+      },
+    },
+  };
+  const including = {
+    includes: "../shared/common.json",
+    metadata: { owner: "Own" },
+    display: { formats: { "f()": { fields: [{ path: "b", label: "B2", format: "amount" }, { path: "c", label: "C" }] } } },
+  };
+  const merged = {
+    metadata: { owner: "Own", info: { url: "https://a" } },
+    display: {
+      formats: {
+        "f()": {
+          fields: [
+            { path: "a", label: "A", format: "raw" },
+            { path: "b", label: "B2", format: "amount" },
+            { path: "c", label: "C" },
+          ],
+        },
+      },
+    },
+  };
+
+  it("merges the included file, the including one winning, and fields by path", () => {
+    const root = tree({ "registry/shared/common.json": common, "registry/p/calldata-x.json": including });
+    assert.deepEqual(resolveIncludes(including, path.join(root, "registry/p"), root), merged);
+    const flat = tree({ "registry/p/calldata-x.json": merged });
+    assert.equal(
+      descriptorHash(path.join(root, "registry/p/calldata-x.json"), root),
+      descriptorHash(path.join(flat, "registry/p/calldata-x.json"), flat),
+    );
+  });
+
+  it("changes the hash when an included file changes", () => {
+    const root = tree({ "registry/shared/common.json": common, "registry/p/calldata-x.json": including });
+    const before = descriptorHash(path.join(root, "registry/p/calldata-x.json"), root);
+    fs.writeFileSync(path.join(root, "registry/shared/common.json"), JSON.stringify({ ...common, extra: 1 }));
+    assert.notEqual(descriptorHash(path.join(root, "registry/p/calldata-x.json"), root), before);
+  });
+
+  it("refuses cycles, URIs, paths out of the root and duplicate field paths", () => {
+    const root = tree({ "registry/a.json": { includes: "b.json" }, "registry/b.json": { includes: "a.json" } });
+    assert.throws(() => descriptorHash(path.join(root, "registry/a.json"), root), /circular includes/);
+    const dir = path.join(root, "registry");
+    assert.throws(() => resolveIncludes({ includes: "https://x/y.json" }, dir, root), /URI/);
+    assert.throws(() => resolveIncludes({ includes: "../../etc/passwd" }, dir, root), /leaves the repository/);
+    const dup = tree({ "c.json": { fields: [{ path: "a" }, { path: "a" }] } });
+    assert.throws(() => resolveIncludes({ includes: "c.json", fields: [{ path: "a" }] }, dup, dup), /duplicate fields path/);
+  });
 });
 
 describe("EAS attestation", () => {
   it("hashes the descriptor as Cyfrin did (ERC-8176)", () => {
-    assert.equal(descriptorHash(descriptorText), cyfrin.sig.message.data);
+    assert.equal(descriptorHash(path.join(fixtures, DESCRIPTOR), fixtures), cyfrin.sig.message.data);
   });
 
   it("computes Cyfrin's UID", () => {
@@ -210,6 +287,12 @@ describe("check of the registry's attestations", () => {
     const problems = await checkAttestation(repo({ descriptor: changed }), SIG_PATH);
     assert.deepEqual(problems.length, 1);
     assert.match(problems[0], /attests another version/);
+  });
+
+  it("accepts a numeric chain ID in the domain, which signs the same digest", async () => {
+    const numeric = sigText.replace('"chainId": "1"', '"chainId": 1');
+    assert.notEqual(numeric, sigText);
+    assert.deepEqual(await checkAttestation(repo({ sig: numeric }), SIG_PATH), []);
   });
 
   it("refuses a tampered message", async () => {
