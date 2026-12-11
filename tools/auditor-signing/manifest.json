@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "workspace": {
+    "users": {
+      "operators": [10, 11],
+      "api": [{ "name": "Signing Operator", "role": "OPERATOR", "viewAll": true }]
+    },
+    "accounts": [
+      {
+        "name": "ERC-7730 Auditor",
+        "currency": "ethereum",
+        "index": 0,
+        "governance": {
+          "type": "CLASSIC",
+          "rules": [
+            {
+              "type": "SIGN_MESSAGE",
+              "steps": [
+                { "quorum": 1, "members": ["Signing Operator"] },
+                { "quorum": 2, "members": [10, 11] }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
