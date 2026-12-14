@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../specs/erc7730-tests.schema.json",
+  "tests": [
+    {
+      "description": "Deposit - chain 1",
+      "rawTx": "0x02f84e0182054f8408f0d18084107e1b6083028fc8941571ed0bed4d987fe2b498ddbae7dfa19519f65180a4b6b55f25000000000000000000000000000000000000000000000004e5c421180b38d0cfc0",
+      "txHash": "0x794ea5204c1119a7c38ccc3fb28e1510a76074a72423e0269c9022e14457caab",
+      "expectedTexts": ["Interaction with", "Harvest Finance", "Amount", "90.34337081211019 6943 FARM", "Max fees", "0.000046452396 ETH"]
+    },
+    {
+      "description": "Deposit for - chain 1 (synthetic)",
+      "rawTx": "0x02f86f01820c8f8408f0d1808416758300830acfd1941571ed0bed4d987fe2b498ddbae7dfa19519f65180b84436efd16f0000000000000000000000000000000000000000000000008ac7230489e800000000000000000000000000006a74649acfd7822ae8fb78463a9f2192752e5aa2c0",
+      "expectedTexts": ["Interaction with", "Harvest Finance", "Amount", "10 FARM", "Send shares to", "0x6a74649aCFD7822a e8Fb78463a9f2192752 E5Aa2", "Max fees", "0.0002669857848 ETH"]
+    },
+    {
+      "description": "Withdraw shares - chain 1",
+      "rawTx": "0x02f84e01820c8f8408f0d1808416758300830acfd1941571ed0bed4d987fe2b498ddbae7dfa19519f65180a42e1a7d4d000000000000000000000000000000000000000000000012157c533cbdf222f1c0",
+      "txHash": "0x3d220f3f1da987f1b09de56cce3850fc462509329641a4ee2f674d8927e2cf39",
+      "expectedTexts": ["Interaction with", "Harvest Finance", "Shares", "333.589597219030 442737 iFARM", "Max fees", "0.0002669857848 ETH"]
+    }
+  ]
+}
