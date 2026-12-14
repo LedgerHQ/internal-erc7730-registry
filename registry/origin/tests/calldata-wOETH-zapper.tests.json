@@ -9,6 +9,14 @@
         "Deposit",
         "1 ETH"
       ]
+    },
+    {
+      "description": "Deposit ETH for wOETH - wOETH-zapper (chain 1)",
+      "rawTx": "0x02f8580180843b9aca008504a817c800830493e094da0485c1e74a7ef690e99d8286c243942edaa07b881bc16d674ec80000a47b9c0f9100000000000000000000000000000000000000000000005150ae84a8cdf00000c0800101",
+      "expectedTexts": [
+        "Origin Protocol",
+        "1500 wOETH"
+      ]
     }
   ]
 }
