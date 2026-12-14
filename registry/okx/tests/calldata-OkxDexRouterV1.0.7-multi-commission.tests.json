@@ -7,7 +7,10 @@
       "txHash": "0xdceda830882a8a741e11ed8621ad5c48916255fac5b52e9373babd872ec32b26",
       "expectedTexts": [
         "Interaction with",
-        "OKX Labs Order ID 1002150830 Amount to Send 265.517876 USDC Minimum to Receive 994759017833174369 018 ???",
+        "OKX Labs",
+        "Order ID 1002150830",
+        "Amount to Send 265.517876 USDC",
+        "Minimum to Receive 9947590178331743 69018 ???",
         "Max fees",
         "0.00012381646752133 6 ETH"
       ]
@@ -18,7 +21,9 @@
       "txHash": "0x9d63cc6614609db86a665354cf5a60d1d557b88367d014f63fc6df68efa1dcea",
       "expectedTexts": [
         "Interaction with",
-        "OKX Labs Order ID 1001091820 Beneficiary 0x7E2329Dc03871EB81 f04A3f48ad287464EeE a079",
+        "OKX Labs",
+        "Order ID 1001091820",
+        "Beneficiary 0x7E2329Dc03871EB81 f04A3f48ad287464EeE a079",
         "Max fees",
         "0.000126065783304 ETH"
       ]
@@ -29,7 +34,10 @@
       "txHash": "0x1b5dc9f893a8821b20e5ac7f47eec36b8fb451b5481dd4ee1ac1c6831be03985",
       "expectedTexts": [
         "Interaction with",
-        "OKX Labs Order ID 16985769011590912 Amount to Send 25287.817127 USDT Minimum to Receive 11.51507031077554309 2 ETH",
+        "OKX Labs",
+        "Order ID 16985769011590912",
+        "Amount to Send 25287.817127 USDT",
+        "Minimum to Receive 11.51507031077554309 2 ETH",
         "Max fees",
         "0.00010007801690097 6 ETH"
       ]
@@ -40,7 +48,8 @@
       "txHash": "0x64edee29a2ae78b7a90ed7baecb88773b9462a2002af7f94da396f7d56455d3f",
       "expectedTexts": [
         "Interaction with",
-        "OKX Labs Order ID 16985763716085632",
+        "OKX Labs",
+        "Order ID 16985763716085632",
         "Direction",
         "WETH --> ETH",
         "Amount",
@@ -55,9 +64,28 @@
       "txHash": "0x1f637b58cab2487570d055c2b6eaea2f048ae657f872085a6310370084928ea5",
       "expectedTexts": [
         "Interaction with",
-        "OKX Labs Beneficiary 0x6fDDfA63C80e222F 8237D03D80D8B44Fe 882f508",
+        "OKX Labs",
+        "Beneficiary 0x6fDDfA63C80e222F 8237D03D80D8B44Fe 882f508",
+        "Amount to Send 991500000000000 ???",
+        "Minimum to Receive 424567193565485064 319 ???",
+        "Native sent 0.001 ETH",
         "Max fees",
         "0.0000270504703265 3 ETH"
+      ]
+    },
+    {
+      "description": "Swap - chain 1",
+      "rawTx": "0x02f901510182022c8414b222cc842049cf1b83056fd7945e1f62dac767b0491e3ce72469c217365d5b48cc80b8e40d5f0e3b000000000000000000000000fa00a9ed787f3793db668bff3e6e6e7db0f92a1b00000000000000000000000000000000000000000000000000000000048f3132000000000000000000000000000000000000000000000000000000000483a0aa00000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000002800000000000000000000000c7bbec68d12a0d1830360f8ec58fa599ba1b0e9b800000000000000000000000e0554a476a092703abdb3ef35c80e0d76d32939fc0019f7075af117a1ab0113e99044833070269aca130aa973d4029d7a3e362cf09c0a03c69ed4932ec74c713781ace221e5f3752849126e67cbf34af6002c7db8aaa82",
+      "txHash": "0x0115913519047b9c64b3f667cfee3467f749ef5ed5030e208f1551ced22dad53",
+      "expectedTexts": [
+        "Interaction with",
+        "OKX Labs",
+        "Beneficiary 0xFa00A9Ed787f3793 DB668BFf3e6E6E7Db0 F92a1B",
+        "Amount to Send 76493106 ???",
+        "Minimum to Receive 75735210 ???",
+        "Native sent 0 ETH",
+        "Max fees",
+        "0.00019301654021034 9 ETH"
       ]
     },
     {
@@ -66,7 +94,9 @@
       "txHash": "0x47de77c7b97593e9f0d732eb43a73e96127f4e90d48952663a9a1ef92ec5e677",
       "expectedTexts": [
         "Interaction with",
-        "OKX Labs Amount to Send 0.03966 ETH Minimum to Receive 2841004716971898",
+        "OKX Labs",
+        "Amount to Send 0.03966 ETH",
+        "Minimum to Receive 2841004716971898",
         "Max fees",
         "0.000030802095771 ETH"
       ]
@@ -77,7 +107,9 @@
       "txHash": "0x2b41d2dbba4a3a908fa3a7ef29807240b22f93508e6f39af121ba04caeb7bd25",
       "expectedTexts": [
         "Interaction with",
-        "OKX Labs Order ID 16985752926041856 Beneficiary 0x1e975A823fc5e4A26 0331084822031F8D01f 999c",
+        "OKX Labs",
+        "Order ID 16985752926041856",
+        "Beneficiary 0x1e975A823fc5e4A26 0331084822031F8D01f 999c",
         "Max fees",
         "0.00004334351693219 2 ETH"
       ]

@@ -78,7 +78,8 @@
         { "chainId": 16661, "address": "0xe087f26673948bf4a5189f8f24a5315b29794bc7" },
         { "chainId": 16661, "address": "0x8353a4f5c80437eca4fd339d17aac147dee16253" },
         { "chainId": 16661, "address": "0x2dc2ade673f6cbfecc77d0a500bd13f419ba7a79" },
-        { "chainId": 16661, "address": "0x2a8e7c8bebe4e15764d449387954d9b53d1329a3" }
+        { "chainId": 16661, "address": "0x2a8e7c8bebe4e15764d449387954d9b53d1329a3" },
+        { "chainId": 16661, "address": "0x9209ddf8267fb64f46084bf863e4fcba25846519" }
       ],
       "factory": {
         "deployments": [{ "chainId": 16661, "address": "0xea224dBB52F57752044c0C86aD50930091F561B9" }],

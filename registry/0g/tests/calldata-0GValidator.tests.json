@@ -8,15 +8,30 @@
       "expectedTexts": ["Delegate", "Validator address", "Delegator address", "Delegated amount", "0G"]
     },
     {
+      "description": "delegate - chain 16661 - Binance staking validator",
+      "rawTx": "0x02f8998241150884ee6b280084ee6b280e83036abf949209ddf8267fb64f46084bf863e4fcba258465198829a2241af62c0000a45c19a95c000000000000000000000000be999727a7dea74ceead95cd52801f974b844c54c080a053325befc81f7ce07ace207bc54aecc5eb6f94259a625854a566d259a4f43c47a05c6a0c1409868b55cbe6eb78abadf7f2b86fd14f09566d0da0360bcf4e14bb50",
+      "expectedTexts": ["Delegate", "Validator address", "Delegator address", "Delegated amount", "0G"]
+    },
+    {
       "description": "undelegate - chain 16661",
       "rawTx": "0xf8af1084ee6b280083040d8594712a30816a8756c8fdb78de63db55aa70d3cf3b4843b9aca00b8444d99dd16000000000000000000000000b3dc0d3e0b959a05ac84ea39eb0bca98759fa8cc0000000000000000000000000000000000000000000000000158456b0bef328482824da0de864f73d627525d1e23db8c02221c0c6900f9fa45e8b16262bbffacbb038264a017e3e319550544a63b52bd592bece8e0bcdcb358a390389456adad589b25bb49",
       "txHash": "0xbb69fdce628331cb1392ceb403f38a32ea763c68f7e8b569576b9d27cb374aa9",
       "expectedTexts": ["Undelegate", "Validator address", "Withdrawal address", "Undelegated shares", "Validator fees"]
     },
     {
+      "description": "undelegate - chain 16661 - Binance staking validator",
+      "rawTx": "0x02f8b58241150984ee6b280084ee6b280083040d85949209ddf8267fb64f46084bf863e4fcba25846519843b9aca00b8444d99dd16000000000000000000000000be999727a7dea74ceead95cd52801f974b844c540000000000000000000000000000000000000000000000000158456b0bef3284c0809fb71c38351e47b56034210d193337b21671e56c22bb5d69fe7d9be1511a9e5ea02cfdf63b8e9aa383baf5ed89d2089068a3fe82d60ff954f4ec2ae197b4351767",
+      "expectedTexts": ["Undelegate", "Validator address", "Withdrawal address", "Undelegated shares", "Validator fees"]
+    },
+    {
       "description": "withdrawCommission - chain 16661",
       "rawTx": "0x02f8928241152584ee6b28008501dcd65000832dc6c094859050edf0151c8fc317eaacf84601e34423134780a416c58d04000000000000000000000000ed488e6cc4b030eb5bfdde3227c3d5da2b9040e8c001a0be56f174df341a0a38b9d7a822ca77d967fbcb2feb196fa4ea7ef416b4c59405a01e24ab90145d2075c88680fe206a025b5f80ee7725d313e2001c1d75da9aac0c",
       "txHash": "0x2ef0c199800133767dda506aa495b304d1789ebefb32c1345d22ed1822fe9e91",
+      "expectedTexts": ["Claim validator commission", "Validator address", "Withdrawal address"]
+    },
+    {
+      "description": "withdrawCommission - chain 16661 - Binance staking validator",
+      "rawTx": "0x02f8928241152584ee6b28008501dcd650008302dac0949209ddf8267fb64f46084bf863e4fcba2584651980a416c58d04000000000000000000000000be999727a7dea74ceead95cd52801f974b844c54c080a01a74fedeb369423548a2b35688f243b52deb9d65e28c5b023c060e7f55c28524a01d4d7f0210afcf80ceaeca36a71c8cc9ddcc182b8f21ae4c7a46422de6575d7f",
       "expectedTexts": ["Claim validator commission", "Validator address", "Withdrawal address"]
     }
   ]

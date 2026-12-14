@@ -182,6 +182,9 @@
         "intent": "Swap",
         "fields": [
           { "path": "receiver.[-20:]", "$ref": "$.display.definitions.beneficiary" },
+          { "path": "amount", "$ref": "$.display.definitions.sendAmount", "visible": "always" },
+          { "path": "minReturn", "$ref": "$.display.definitions.minReceiveAmount", "visible": "always" },
+          { "path": "@.value", "label": "Native sent", "format": "amount", "visible": "always" },
           { "label": "Pools", "path": "pools", "visible": "never" }
         ]
       },

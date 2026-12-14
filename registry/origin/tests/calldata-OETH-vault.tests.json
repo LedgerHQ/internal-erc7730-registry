@@ -9,6 +9,15 @@
         "Mint",
         "1 WETH"
       ]
+    },
+    {
+      "description": "Mint with an _asset the vault ignores - OETH-vault (chain 1)",
+      "rawTx": "0x02f8910180843b9aca008504a817c800830493e09439254033945aa2e4809cc2977e7087bee48bd7ab80b864156e29f6000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000003635c9adc5dea00000c0800101",
+      "expectedTexts": [
+        "Origin Protocol",
+        "Mint",
+        "1 WETH"
+      ]
     }
   ]
 }
