@@ -81,7 +81,7 @@
           { "path": "destination", "label": "Recipient", "format": "raw", "visible": "always" },
           { "path": "sourceDex", "label": "From DEX", "format": "raw", "visible": "always" },
           { "path": "destinationDex", "label": "To DEX", "format": "raw", "visible": "always" },
-          { "path": "fromSubAccount", "label": "From sub-account", "format": "raw", "visible": { "ifNotIn": [""] } },
+          { "path": "fromSubAccount", "label": "From sub-account", "format": "raw", "visible": "always" },
           { "path": "hyperliquidChain", "label": "Chain", "format": "raw", "visible": "always" },
           { "path": "nonce", "label": "Nonce", "visible": "never" }
         ]
