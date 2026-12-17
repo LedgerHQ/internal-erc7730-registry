@@ -720,6 +720,7 @@
   "eip155:8453:0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae": "registry/lifi/calldata-LIFIDiamond.json",
   "eip155:8453:0x12afdefb2237a5963e7bab3e2d46ad0eee70406e": "registry/morpho/calldata-re7_labs-Re7USDC-8453.json",
   "eip155:8453:0x1c155be6bc51f2c37d472d4c2eba7a637806e122": "registry/morpho/calldata-gauntlet-gtEURCc-8453.json",
+  "eip155:8453:0x236919f11ff9ea9550a4287696c2fc9e18e6e890": "registry/morpho/calldata-gauntlet-gtUSDCf-8453.json",
   "eip155:8453:0x25d30cf795602e807d2038c1326ad6643f822cea": "registry/midas/calldata-RedemptionVault.json",
   "eip155:8453:0x263a7ace5e77986b77dca125859248feed52383c": "registry/midas/calldata-MinterVault.json",
   "eip155:8453:0x27d8c7273fd3fcc6956a0b370ce5fd4a7fc65c18": "registry/morpho/calldata-gauntlet-smWETH.json",
