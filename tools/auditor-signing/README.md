@@ -10,7 +10,9 @@ The Ledger auditor (ADR-030) attests ERC-7730 descriptors like the EF registry's
 
 ## What do we sign?
 
-We sign an **EIP-712 message** encapsulating an **EAS offchain attestation** (`Attest` struct), whose `data` field holds the hash of the ERC-7730 descriptor.
+We sign an **EIP-712 message** encapsulating an **EAS offchain attestation** (`Attest` struct), whose `data` field holds the hash of the [ERC-7730 descriptor](https://github.com/ethereum/clear-signing-erc7730-registry/blob/master/registry/1inch/calldata-AggregationRouterV3.json).
+
+The signed attestation is stored next to the descriptor, in its project's `sigs/` folder, one file per auditor: for example, Cyfrin's attestation of this descriptor is [`registry/1inch/sigs/calldata-AggregationRouterV3.eip155-1-0x3846c3A30E62075Fa916216b35EF04B8F53931f6.json`](https://github.com/ethereum/clear-signing-erc7730-registry/blob/master/registry/1inch/sigs/calldata-AggregationRouterV3.eip155-1-0x3846c3A30E62075Fa916216b35EF04B8F53931f6.json). Its name is the descriptor's name, then the chain and the address of the signer.
 
 Here is how it is built, from the inside out:
 
