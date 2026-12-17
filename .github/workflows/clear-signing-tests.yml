@@ -117,6 +117,7 @@ jobs:
             registry/**/calldata-*.json
             registry/**/eip712-*.json
             .github/workflows/clear-signing-tests.yml
+          files_ignore: registry/**/sigs/**
 
       - name: Detect test files for changed descriptors
         id: detect

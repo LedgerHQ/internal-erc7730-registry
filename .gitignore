@@ -29,3 +29,6 @@ tools/scripts/logs/*.verbose.log
 
 # Cyfrin
 .claude/
+
+# Auditor signing minivault runs (salts, keys, API credentials)
+.minivault/
