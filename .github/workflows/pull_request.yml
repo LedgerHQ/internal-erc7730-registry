@@ -50,7 +50,16 @@ jobs:
         if: steps.changed-descriptor-files.outputs.any_changed == 'true'
         env:
           CHANGED_FILES: ${{ steps.changed-descriptor-files.outputs.all_changed_files }}
-        run: erc7730 lint $CHANGED_FILES --gha
+        run: |
+          set -o pipefail
+          erc7730 lint $CHANGED_FILES --gha | tee "$RUNNER_TEMP/erc7730-lint.log"
+
+          # Every parameter of a function must have a display field, even a hidden one ("visible": "never").
+          # Paths ending with .[] are skipped: the linter reports the element of a struct array even when all its members have a field.
+          if grep -qE 'title=Missing display field::No display field is defined for path `[^`]*[^]]`' "$RUNNER_TEMP/erc7730-lint.log"; then
+            echo "::error::Some parameters have no display field (see the warnings above): display them, or declare them with \"visible\": \"never\" when hiding them is safe"
+            exit 1
+          fi
 
   validate_schemas:
     name: 🔎 validate JSON schemas
