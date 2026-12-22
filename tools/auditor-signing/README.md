@@ -129,76 +129,6 @@ For `registry/lido/calldata-stETH.json`, `attest.mjs` calls the revault tRPC pro
 
 `node tools/auditor-signing/attest.mjs --dry-run <descriptor.json>` prints the EIP-712 data of any descriptor, with a fresh `time` and `salt`.
 
-### Batch: what we would need from Vault
-
-Not available today: this is the Vault feature we would like. Each descriptor needs its own signature, over its own `Attest` message in the EAS domain: that is what makes it an EAS attestation (ERC-8176) that the EF registry and wallets can verify. So a single signature over an array of attestations would not do. What we would need is one `SIGN_MESSAGE` request carrying several EIP-712 messages, approved once by the quorum, with Vault signing each of them as it signs a single one today.
-
-A request for two descriptors could look like this (`types` and `domain` are the ones of the example above, the same for every message):
-
-```jsonc
-{
-  "request": {
-    "type": "SIGN_MESSAGE",
-    "data": {
-      "accountId": "<VAULT_ACCOUNT_ID>",
-      "messages": [
-        {
-          "type": "EIP712",
-          "data": {
-            "types": { "EIP712Domain": [ … ], "Attest": [ … ] },
-            "primaryType": "Attest",
-            "domain": { "name": "EAS Attestation", "version": "0.26", "chainId": "1", "verifyingContract": "0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587" },
-            "message": {
-              "version": 2,
-              "schema": "0xe023eef113c1670774801c34b377fdf612dd8a4d2fa92fe382e15bd91fafb5c2",
-              "recipient": "0x0000000000000000000000000000000000000000",
-              "time": "1797520053",
-              "expirationTime": "0",
-              "revocable": true,
-              "refUID": "0x0000000000000000000000000000000000000000000000000000000000000000",
-              "data": "0x00a23d24e410f0cbf3836058db29177d7d249a5f3deedbb518dacbb841f73de9",
-              "salt": "0x983454d299d752058c7c7589e8e06f64b8543577d628ff8f3fbcb9032651afbc"
-            }
-          }
-        },
-        {
-          "type": "EIP712",
-          "data": {
-            "types": { "EIP712Domain": [ … ], "Attest": [ … ] },
-            "primaryType": "Attest",
-            "domain": { "name": "EAS Attestation", "version": "0.26", "chainId": "1", "verifyingContract": "0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587" },
-            "message": {
-              "version": 2,
-              "schema": "0xe023eef113c1670774801c34b377fdf612dd8a4d2fa92fe382e15bd91fafb5c2",
-              "recipient": "0x0000000000000000000000000000000000000000",
-              "time": "1797520053",
-              "expirationTime": "0",
-              "revocable": true,
-              "refUID": "0x0000000000000000000000000000000000000000000000000000000000000000",
-              "data": "0x7f5ed06a328954d42720569dbaf7c20d8e618a0432f47785a2088adf4d7bca6e",
-              "salt": "0x841b4c83257f611e0cb49ba3e640936eea69ca35a316a984dcaa8a7949f0ab0a"
-            }
-          }
-        }
-      ]
-    },
-    "note": {
-      "title": "ERC-7730 attestations of 2 descriptors",
-      "content": "EAS attestations (ERC-8176) of registry/lido/calldata-stETH.json (0x00a23d24…73de9) and registry/ens/calldata-PublicResolver.json (0x7f5ed06a…bca6e). Approve only after reviewing these exact versions."
-    }
-  }
-}
-```
-
-What we would expect from Vault:
-
-- **One approval for the whole request.** Each approver reviews the list once, in the web UI and on their device, and approves or rejects all of it. The approvers must see each message's `data` field (the descriptor hash): it is what they compare with the hash they recompute.
-- **One signature per message, in the request's order.** Each is the signature that a `SIGN_MESSAGE` request of that message alone gives today (`eth_signTypedData_v4`), from the same account.
-- **The usual governance.** The account's `SIGN_MESSAGE` rule applies to the batch as it does to one message.
-- **A size limit we can plan for.** A few dozen messages per request would cover a registry update (the EF pull request of the Ledger descriptors holds 141).
-
-The messages differ only in `time`, `salt` and `data`. If it is easier for Vault, the request could carry `types`, `domain` and `primaryType` once, with a list of `message` values.
-
 ## Which keys are involved?
 
 Two different keys participate in the flow:
@@ -249,7 +179,7 @@ The web UI does not show the descriptor. It shows the EAS attestation, whose onl
 
 The configuration is the `agora.env` that `setup.sh` writes (`--env`, or the workspace of `.minivault/.env` by default). `--dry-run` prints the attestations without Vault. `--help` lists the options.
 
-There is no batch mode. Signing many digests in one request needs a `RAW_SIGNING` account, and Vault lets only API users approve its rules (`Gov rule 0: User … is not an API`), so no device would approve. [Batch: what we would need from Vault](#batch-what-we-would-need-from-vault) describes the feature that would allow it.
+There is no batch mode: Vault cannot sign several EIP-712 messages in one request, so each descriptor gets its own request and its own approvals. For the migration of the existing descriptors, the account's governance rule is changed temporarily so that they can be signed in bulk, then set back to the two-device quorum.
 
 ## Test attestations stay out of the registry
 
